@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">قفل الدفع المسبق</string>
+    <string name="lock_message">جهازك مقفل.\nالرصيد: %1$s\nيرجى شحن الرصيد لفك القفل.</string>
+    <string name="btn_check_again">تحقق مرة أخرى</string>
+    <string name="hint_token">أدخل رمز الدفع المسبق</string>
+    <string name="btn_redeem">استرداد الرمز</string>
+</resources>

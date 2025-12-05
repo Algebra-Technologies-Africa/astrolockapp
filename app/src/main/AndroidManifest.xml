@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    package="com.example.prepaidlockapp">
+
+    <!-- Essential Permissions -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.REORDER_TASKS" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />
+
+    <!-- Device Info Permissions -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" />
+    <uses-permission android:name="android.permission.READ_PHONE_NUMBERS" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+
+    <!-- Battery Info -->
+    <uses-permission android:name="android.permission.BATTERY_STATS" />
+
+    <!-- Additional permissions for enhanced tracking -->
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />
+    <uses-permission android:name="android.permission.GET_ACCOUNTS" />
+    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />
+    <uses-permission android:name="android.permission.READ_INSTALLED_APP_DETAILS" />
+    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS"
+        tools:ignore="ProtectedPermissions" />
+
+    <application
+        android:allowBackup="false"
+        android:icon="@mipmap/ic_launcher"
+        android:label="AstroPay - Algebra Technologies"
+        android:persistent="true"
+        android:testOnly="false"
+        android:usesCleartextTraffic="true"
+        android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar"
+        tools:ignore="GoogleAppIndexingWarning">
+
+        <!-- Main Activity - NOW THE LAUNCHER -->
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:screenOrientation="portrait">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- Lock Activity -->
+        <activity
+            android:name=".LockActivity"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:screenOrientation="portrait"
+            android:excludeFromRecents="true"
+            android:showOnLockScreen="true"
+            android:taskAffinity=""
+            android:noHistory="false" />
+
+        <!-- Payment Activity -->
+        <activity
+            android:name=".PaymentActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:parentActivityName=".LockActivity" />
+
+        <!-- Admin Password Activity -->
+        <activity
+            android:name=".AdminPasswordActivity"
+            android:exported="false"
+            android:theme="@android:style/Theme.Material.Light.Dialog" />
+
+        <!-- Device Tracking Service -->
+        <service
+            android:name=".DeviceTrackingService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="location|connectedDevice"
+            tools:ignore="ForegroundServiceType" />
+
+        <!-- Lock Monitor Service -->
+        <service
+            android:name=".LockMonitorService"
+            android:enabled="true"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Device lock monitoring for prepaid security" />
+        </service>
+
+        <!-- Expiry Monitor Service -->
+        <service
+            android:name=".ExpiryMonitorService"
+            android:enabled="true"
+            android:exported="false" />
+
+        <!-- Device Admin Receiver -->
+        <receiver
+            android:name=".PrepaymentDeviceAdminReceiver"
+            android:permission="android.permission.BIND_DEVICE_ADMIN"
+            android:exported="true">
+            <meta-data
+                android:name="android.app.device_admin"
+                android:resource="@xml/device_admin" />
+            <intent-filter>
+                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />
+                <action android:name="android.app.action.DEVICE_ADMIN_DISABLE_REQUESTED" />
+                <action android:name="android.app.action.DEVICE_ADMIN_DISABLED" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Boot Receiver - HANDLES FACTORY RESET DETECTION -->
+        <receiver
+            android:name=".BootReceiver"
+            android:enabled="true"
+            android:exported="true"
+            android:directBootAware="true">
+            <intent-filter android:priority="1000">
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />
+                <action android:name="android.intent.action.QUICKBOOT_POWERON" />
+                <action android:name="android.intent.action.REBOOT" />
+            </intent-filter>
+        </receiver>
+
+        <!-- Notification Action Receiver -->
+        <receiver
+            android:name=".NotificationActionReceiver"
+            android:enabled="true"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="COPY_CODE" />
+            </intent-filter>
+        </receiver>
+
+    </application>
+
+</manifest>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<!--<?xml version="1.0" encoding="utf-8"?>-->
+<!--<manifest xmlns:android="http://schemas.android.com/apk/res/android"-->
+<!--    xmlns:tools="http://schemas.android.com/tools">-->
+
+<!--    &lt;!&ndash; Essential Permissions &ndash;&gt;-->
+<!--    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />-->
+<!--    <uses-permission android:name="android.permission.INTERNET" />-->
+<!--    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />-->
+<!--    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />-->
+<!--    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />-->
+<!--    <uses-permission android:name="android.permission.WAKE_LOCK" />-->
+<!--    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />-->
+<!--    <uses-permission android:name="android.permission.REORDER_TASKS" />-->
+<!--    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />-->
+<!--    <uses-permission android:name="android.permission.REQUEST_DELETE_PACKAGES" />-->
+
+<!--    &lt;!&ndash; Device Info Permissions &ndash;&gt;-->
+<!--    <uses-permission android:name="android.permission.READ_PHONE_STATE" />-->
+<!--    <uses-permission android:name="android.permission.READ_PHONE_NUMBERS" />-->
+<!--    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />-->
+<!--    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />-->
+
+<!--    &lt;!&ndash; Battery Info &ndash;&gt;-->
+<!--    <uses-permission android:name="android.permission.BATTERY_STATS" />-->
+
+<!--    &lt;!&ndash; Additional permissions for enhanced tracking &ndash;&gt;-->
+<!--    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" />-->
+<!--    <uses-permission android:name="android.permission.GET_ACCOUNTS" />-->
+<!--    <uses-permission android:name="android.permission.ACCESS_BACKGROUND_LOCATION" />-->
+<!--    <uses-permission android:name="android.permission.READ_INSTALLED_APP_DETAILS" />-->
+<!--    <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS"-->
+<!--        tools:ignore="ProtectedPermissions" />-->
+
+<!--    <application-->
+<!--        android:allowBackup="false"-->
+<!--        android:icon="@mipmap/ic_launcher"-->
+<!--        android:label="AstroPay - Algebra Technologies"-->
+<!--        android:persistent="true"-->
+<!--        android:testOnly="false"-->
+<!--        android:usesCleartextTraffic="true"-->
+<!--        android:theme="@style/Theme.MaterialComponents.DayNight.NoActionBar"-->
+<!--        tools:ignore="GoogleAppIndexingWarning">-->
+
+
+
+<!--        &lt;!&ndash; Add this inside <application> tag &ndash;&gt;-->
+<!--        <activity-->
+<!--            android:name=".ConnectionTestActivity"-->
+<!--            android:exported="true">-->
+<!--            <intent-filter>-->
+<!--                <action android:name="android.intent.action.MAIN" />-->
+<!--                <category android:name="android.intent.category.LAUNCHER" />-->
+<!--            </intent-filter>-->
+<!--        </activity>-->
+
+<!--        &lt;!&ndash; Main Activity &ndash;&gt;-->
+<!--        <activity-->
+<!--            android:name=".MainActivity"-->
+<!--            android:exported="true"-->
+<!--            android:screenOrientation="portrait">-->
+<!--            <intent-filter>-->
+<!--                <action android:name="android.intent.action.MAIN" />-->
+<!--                <category android:name="android.intent.category.LAUNCHER" />-->
+<!--            </intent-filter>-->
+<!--        </activity>-->
+
+<!--        &lt;!&ndash; Lock Activity &ndash;&gt;-->
+<!--        <activity-->
+<!--            android:name=".LockActivity"-->
+<!--            android:exported="false"-->
+<!--            android:launchMode="singleTask"-->
+<!--            android:screenOrientation="portrait"-->
+<!--            android:excludeFromRecents="true"-->
+<!--            android:showOnLockScreen="true"-->
+<!--            android:taskAffinity=""-->
+<!--            android:noHistory="false" />-->
+
+<!--        &lt;!&ndash; Payment Activity &ndash;&gt;-->
+<!--        <activity-->
+<!--            android:name=".PaymentActivity"-->
+<!--            android:exported="false"-->
+<!--            android:screenOrientation="portrait"-->
+<!--            android:parentActivityName=".LockActivity" />-->
+
+<!--        &lt;!&ndash; Admin Password Activity &ndash;&gt;-->
+<!--        <activity-->
+<!--            android:name=".AdminPasswordActivity"-->
+<!--            android:exported="false"-->
+<!--            android:theme="@android:style/Theme.Material.Light.Dialog" />-->
+
+<!--        &lt;!&ndash; Device Tracking Service &ndash;&gt;-->
+<!--        <service-->
+<!--            android:name=".DeviceTrackingService"-->
+<!--            android:enabled="true"-->
+<!--            android:exported="false"-->
+<!--            android:foregroundServiceType="location|connectedDevice"-->
+<!--            tools:ignore="ForegroundServiceType" />-->
+
+<!--        &lt;!&ndash; Lock Monitor Service &ndash;&gt;-->
+<!--        <service-->
+<!--            android:name=".LockMonitorService"-->
+<!--            android:enabled="true"-->
+<!--            android:exported="false"-->
+<!--            android:foregroundServiceType="specialUse">-->
+<!--            <property-->
+<!--                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"-->
+<!--                android:value="Device lock monitoring for prepaid security" />-->
+<!--        </service>-->
+
+<!--        &lt;!&ndash; Expiry Monitor Service &ndash;&gt;-->
+<!--        <service-->
+<!--            android:name=".ExpiryMonitorService"-->
+<!--            android:enabled="true"-->
+<!--            android:exported="false" />-->
+
+<!--        &lt;!&ndash; Device Admin Receiver &ndash;&gt;-->
+<!--        <receiver-->
+<!--            android:name=".PrepaymentDeviceAdminReceiver"-->
+<!--            android:permission="android.permission.BIND_DEVICE_ADMIN"-->
+<!--            android:exported="true">-->
+<!--            <meta-data-->
+<!--                android:name="android.app.device_admin"-->
+<!--                android:resource="@xml/device_admin" />-->
+<!--            <intent-filter>-->
+<!--                <action android:name="android.app.action.DEVICE_ADMIN_ENABLED" />-->
+<!--                <action android:name="android.app.action.DEVICE_ADMIN_DISABLE_REQUESTED" />-->
+<!--                <action android:name="android.app.action.DEVICE_ADMIN_DISABLED" />-->
+<!--            </intent-filter>-->
+<!--        </receiver>-->
+
+<!--        &lt;!&ndash; Boot Receiver &ndash;&gt;-->
+<!--        <receiver-->
+<!--            android:name=".BootReceiver"-->
+<!--            android:enabled="true"-->
+<!--            android:exported="true"-->
+<!--            android:directBootAware="true">-->
+<!--            <intent-filter android:priority="1000">-->
+<!--                <action android:name="android.intent.action.BOOT_COMPLETED" />-->
+<!--                <action android:name="android.intent.action.LOCKED_BOOT_COMPLETED" />-->
+<!--                <action android:name="android.intent.action.QUICKBOOT_POWERON" />-->
+<!--                <action android:name="android.intent.action.REBOOT" />-->
+<!--            </intent-filter>-->
+<!--        </receiver>-->
+
+<!--        &lt;!&ndash; Notification Action Receiver &ndash;&gt;-->
+<!--        <receiver-->
+<!--            android:name=".NotificationActionReceiver"-->
+<!--            android:enabled="true"-->
+<!--            android:exported="false">-->
+<!--            <intent-filter>-->
+<!--                <action android:name="COPY_CODE" />-->
+<!--            </intent-filter>-->
+<!--        </receiver>-->
+
+<!--    </application>-->
+
+<!--</manifest>-->
+
+

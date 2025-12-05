@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">PrepaidLockApp</string>
+
+    <!-- Navigation labels -->
+    <string name="first_fragment_label">First Fragment</string>
+    <string name="second_fragment_label">Second Fragment</string>
+
+    <!-- Buttons -->
+    <string name="next">Next</string>
+    <string name="previous">Previous</string>
+    <string name="btn_check_again">Check Again</string>
+    <string name="btn_redeem">Redeem Token</string>
+
+    <!-- Menu -->
+    <string name="action_settings">Settings</string>
+
+    <!-- Placeholder -->
+    <string name="lorem_ipsum">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</string>
+
+    <!-- LockActivity messages -->
+    <string name="lock_message">Your device is locked.\nBalance: %1$s\nPlease top up credits to unlock.</string>
+    <string name="check_again">Check Again</string>
+
+    <!-- Token input -->
+    <string name="hint_token">Enter prepaid token</string>
+</resources>
